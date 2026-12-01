@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Descubre Toluca | Festival Cultural</title>
+
+<style>
+:root {
+  --vino:#781e32;
+  --vino2:#a52d48;
+  --oro:#d6ae62;
+  --fondo:#f7f3ef;
+  --blanco:#fff;
+  --texto:#292323;
+  --card:#fff;
+  --sombra:0 5px 22px rgba(0,0,0,.10);
+}
+
+*{box-sizing:border-box;scroll-behavior:smooth}
+
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:var(--fondo);
+ color:var(--texto);
+ transition:.3s;
+}
+
+body.oscuro{
+ --fondo:#171519;
+ --texto:#f5eeee;
+ --card:#292329;
+ --blanco:#292329;
+ --sombra:0 5px 22px rgba(0,0,0,.3);
+}
+
+header{
+ background:linear-gradient(130deg,#541322,#9b3048,#541322);
+ color:white;
+ text-align:center;
+ padding:65px 20px;
+ position:relative;
+ overflow:hidden;
+}
+
+header:before{
+ content:"";
+ position:absolute;
+ width:350px;height:350px;
+ border:2px solid rgba(255,255,255,.12);
+ border-radius:50%;
+ top:-180px;left:-80px;
+}
+
+header h1{
+ font-size:clamp(30px,5vw,48px);
+ margin:15px 0;
+}
+
+header p{line-height:1.8}
+
+header .subtitulo{
+ color:#f2d9a7;
+ letter-spacing:3px;
+ font-size:13px;
+}
+
+.btn{
+ display:inline-block;
+ border:none;
+ border-radius:8px;
+ background:var(--vino);
+ color:white;
+ padding:12px 20px;
+ text-decoration:none;
+ cursor:pointer;
+ font-weight:bold;
+ margin:5px;
+ transition:.3s;
+}
+
+.btn:hover{
+ background:var(--vino2);
+ transform:translateY(-3px);
+}
+
+.btn-oro{background:#bd9347;color:#23190c}
+.btn-negro{background:#282328}
+.btn-claro{background:#eee;color:#333}
+
+nav{
+ background:var(--card);
+ padding:13px;
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:8px;
+ position:sticky;
+ top:0;
+ z-index:100;
+ box-shadow:var(--sombra);
+}
+
+nav a{
+ color:var(--texto);
+ text-decoration:none;
+ padding:10px;
+ font-size:14px;
+ font-weight:bold;
+}
+
+nav a:hover{color:var(--vino2)}
+
+.container{
+ max-width:1100px;
+ margin:auto;
+ padding:20px;
+}
+
+.seccion{padding:35px 0}
+
+.titulo{
+ text-align:center;
+ color:var(--vino2);
+ font-size:29px;
+ margin-bottom:10px;
+}
+
+.oscuro .titulo{color:#e4b7c2}
+
+.descripcion{
+ text-align:center;
+ max-width:750px;
+ margin:0 auto 30px;
+ line-height:1.7;
+ opacity:.85;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:20px;
+}
+
+.card{
+ background:var(--card);
+ border-radius:13px;
+ padding:20px;
+ box-shadow:var(--sombra);
+ transition:.3s;
+}
+
+.card:hover{transform:translateY(-5px)}
+
+.card h3{color:var(--vino2)}
+
+.contador{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:12px;
+ margin:25px 0;
+}
+
+.tiempo{
+ background:rgba(255,255,255,.15);
+ border:1px solid rgba(255,255,255,.3);
+ border-radius:12px;
+ min-width:85px;
+ padding:15px;
+}
+
+.tiempo strong{
+ display:block;
+ font-size:30px;
+ color:#f5d28d;
+}
+
+.tiempo span{font-size:12px}
+
+.hero-info{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:15px;
+ margin:20px 0;
+}
+
+.hero-info span{
+ background:rgba(255,255,255,.13);
+ padding:10px 15px;
+ border-radius:8px;
+}
+
+.foto{
+ width:100%;
+ height:180px;
+ object-fit:cover;
+ border-radius:10px;
+ margin-bottom:12px;
+}
+
+.icono{
+ font-size:42px;
+ margin-bottom:10px;
+}
+
+table{
+ width:100%;
+ border-collapse:collapse;
+ background:var(--card);
+ border-radius:10px;
+ overflow:hidden;
+}
+
+th,td{
+ padding:14px;
+ border-bottom:1px solid #ddd;
+ text-align:left;
+}
+
+th{background:var(--vino);color:white}
+tr:hover{background:rgba(180,130,100,.10)}
+
+details{
+ background:var(--card);
+ padding:15px;
+ border-radius:9px;
+ margin-bottom:10px;
+ box-shadow:var(--sombra);
+}
+
+summary{cursor:pointer;font-weight:bold;color:var(--vino2)}
+
+input,select,textarea{
+ width:100%;
+ padding:13px;
+ margin:8px 0 15px;
+ border:1px solid #ccc;
+ border-radius:8px;
+ background:var(--card);
+ color:var(--texto);
+}
+
+label{font-weight:bold}
+
+.formulario{
+ max-width:650px;
+ margin:auto;
+}
+
+.mensaje{
+ padding:12px;
+ margin-top:12px;
+ border-radius:8px;
+ display:none;
+}
+
+.exito{background:#d8f5df;color:#17642c}
+.error{background:#ffe0e0;color:#8c2020}
+
+.progreso{
+ height:10px;
+ background:#ddd;
+ border-radius:20px;
+ overflow:hidden;
+}
+
+.progreso div{
+ height:100%;
+ background:var(--vino2);
+ width:0%;
+ transition:.4s;
+}
+
+footer{
+ background:#481421;
+ color:white;
+ padding:35px 15px;
+ text-align:center;
+ margin-top:40px;
+}
+
+footer p{line-height:1.7}
+
+.oculto{display:none}
+
+#arriba{
+ position:fixed;
+ bottom:20px;
+ right:20px;
+ border-radius:50%;
+ width:48px;
+ height:48px;
+ border:none;
+ background:var(--vino);
+ color:white;
+ font-size:20px;
+ cursor:pointer;
+ z-index:90;
+}
+
+@media(max-width:600px){
+ header{padding:45px 15px}
+ .container{padding:14px}
+ table{font-size:12px}
+ th,td{padding:9px}
+ nav a{font-size:12px;padding:7px}
+}
+
+/* ===== INTERFAZ MEJORADA ===== */
+:root{
+ --vino:#64172b;--vino2:#a52d48;--oro:#e0bd78;
+ --fondo:#f5f1ed;--blanco:#fff;--texto:#292323;
+ --card:#fff;--sombra:0 12px 35px rgba(40,15,25,.10);
+}
+html{scroll-padding-top:85px}
+body{line-height:1.65;background:var(--fondo)}
+header{
+ min-height:520px;display:flex;flex-direction:column;align-items:center;
+ justify-content:center;padding:70px 20px;
+ background:linear-gradient(135deg,rgba(54,10,25,.96),rgba(125,28,53,.88)),
+ radial-gradient(circle at 80% 20%,rgba(224,189,120,.28),transparent 35%);
+}
+header h1{letter-spacing:1px;text-shadow:0 5px 22px #210812}
+header .subtitulo{font-weight:800}
+nav{backdrop-filter:blur(14px);border-bottom:1px solid rgba(120,30,50,.1)}
+nav a{border-radius:30px;transition:.2s}
+nav a:hover{background:rgba(165,45,72,.1)}
+.container{max-width:1180px}
+.seccion{padding:48px 0}
+.titulo{font-weight:800;letter-spacing:.3px}
+.descripcion{font-size:1.04rem}
+.card{border:1px solid rgba(120,30,50,.07);border-radius:18px;padding:24px}
+.card h3{font-weight:800}
+.foto{height:210px;object-position:center}
+.btn{border-radius:30px;padding:13px 22px;box-shadow:0 6px 16px rgba(80,15,35,.12)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+table{border-radius:14px;box-shadow:var(--sombra)}
+th{letter-spacing:.3px}
+details{border:1px solid rgba(120,30,50,.08);border-radius:13px}
+footer{background:linear-gradient(135deg,#35101d,#741c34)}
+#arriba{box-shadow:var(--sombra)}
+/* Portada escolar */
+.portada-escolar{
+ max-width:920px;margin:28px auto 0;padding:24px 28px;
+ border:1px solid rgba(255,255,255,.22);border-radius:18px;
+ background:rgba(255,255,255,.10);backdrop-filter:blur(8px);
+ text-align:center;line-height:1.7
+}
+.portada-escolar strong{display:block;color:#f6d99f;font-size:1.04rem}
+.portada-escolar span{display:block;font-size:.94rem}
+/* Pantalla de bloqueo sin contraseña */
+#pantallaBloqueo{
+ position:fixed;inset:0;z-index:9999;display:flex;align-items:center;
+ justify-content:center;overflow:hidden;background:#07111c;color:#fff;
+}
+#pantallaBloqueo video{
+ position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+}
+#pantallaBloqueo:after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(180deg,rgba(3,12,24,.28),rgba(3,12,24,.72));
+}
+.bloqueo-contenido{
+ position:relative;z-index:2;text-align:center;padding:30px 24px;
+ width:min(650px,92%);border:1px solid rgba(255,255,255,.24);
+ border-radius:24px;background:rgba(5,15,28,.34);
+ backdrop-filter:blur(9px);box-shadow:0 20px 70px rgba(0,0,0,.3)
+}
+.reloj-bloqueo{font-size:clamp(48px,10vw,86px);font-weight:300;line-height:1.1}
+.fecha-bloqueo{font-size:1.1rem;letter-spacing:2px;margin:8px 0 24px}
+.bloqueo-contenido h1{font-size:clamp(23px,4vw,34px);margin:12px 0}
+.bloqueo-contenido p{opacity:.92}
+#desbloquear{
+ background:#e5c58b;color:#211a18;border:0;border-radius:30px;
+ padding:14px 30px;font-size:1rem;font-weight:800;cursor:pointer;
+ margin-top:16px;transition:.2s
+}
+#desbloquear:hover{transform:translateY(-2px);background:#f3d9a7}
+body.bloqueado{overflow:hidden}
+@media(max-width:600px){
+ header{min-height:480px;padding:48px 15px}
+ .portada-escolar{padding:18px 14px}
+ .card{padding:18px}
+ .seccion{padding:30px 0}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;transition:none!important}
+}
+
+</style>
+</head>
+
+<body class="bloqueado">
+
+<!-- Pantalla de bloqueo Giyu Tomioka: se desbloquea sin contraseña -->
+<section id="pantallaBloqueo" aria-label="Pantalla de bienvenida">
+  <video autoplay muted loop playsinline preload="auto">
+    <source src="giyu-tomioka-snow-blossoms.1920x1080.mp4" type="video/mp4">
+  </video>
+  <div class="bloqueo-contenido">
+    <div class="reloj-bloqueo" id="relojBloqueo">00:00</div>
+    <div class="fecha-bloqueo" id="fechaBloqueo">Cargando fecha...</div>
+    <h1>Descubre Toluca</h1>
+    <p>Centro de Estudios Tecnológicos Industriales y de Servicios No. 64</p>
+    <p><strong>Construye Aplicaciones Web · 5 Pav · Vespertino</strong></p>
+    <button id="desbloquear" type="button">Entrar a la página</button>
+    <p style="font-size:.85rem;margin-top:12px">Pulsa para continuar · Sin contraseña</p>
+  </div>
+</section>
+
+
+<header id="inicio">
+
+<p class="subtitulo">CULTURA • HISTORIA • TRADICIÓN</p>
+
+<h1>Descubre Toluca</h1>
+
+<h2>Taller de Historia y Tradiciones</h2>
+
+<p>
+Conoce las raíces, costumbres, gastronomía y patrimonio
+cultural de nuestra ciudad.
+</p>
+
+<div class="hero-info">
+<span>📅 Domingo 6 de diciembre de 2026</span>
+<span>🕙 10:00 AM - 1:00 PM</span>
+<span>📍 Toluca, Estado de México</span>
+</div>
+
+<div class="contador">
+ <div class="tiempo">
+  <strong id="dias">00</strong><span>DÍAS</span>
+ </div>
+ <div class="tiempo">
+  <strong id="horas">00</strong><span>HORAS</span>
+ </div>
+ <div class="tiempo">
+  <strong id="minutos">00</strong><span>MINUTOS</span>
+ </div>
+ <div class="tiempo">
+  <strong id="segundos">00</strong><span>SEGUNDOS</span>
+ </div>
+</div>
+
+<a href="#registro" class="btn btn-oro">Inscribirme gratis</a>
+<button class="btn btn-negro" onclick="agregarCalendario()">📅 Mi calendario</button>
+
+<div class="portada-escolar">
+  <strong>Centro de Estudios Tecnológicos Industriales y de Servicios No. 64</strong>
+  <span>Construye Aplicaciones Web</span>
+  <span>5 Pav · Turno Vespertino</span>
+  <span>Estudiante: Oscar Alan Garcia Soto</span>
+  <span>Docente: Mtra. Concepción de la Luz Mendoza Mendoza</span>
+</div>
+
+
+</header>
+
+<nav>
+<a href="#inicio">Inicio</a>
+<a href="#historia">Historia</a>
+<a href="#tradiciones">Tradiciones</a>
+<a href="#gastronomia">Gastronomía</a>
+<a href="#lugares">Lugares</a>
+<a href="#programa">Programa</a>
+<a href="#ubicacion">Ubicación</a>
+<a href="#registro">Registro</a>
+<a href="#quiz">Trivia</a>
+</nav>
+
+<main class="container">
+
+<!-- HISTORIA -->
+
+<section class="seccion" id="historia">
+
+<h2 class="titulo">📜 Historia de Toluca</h2>
+
+<p class="descripcion">
+Toluca de Lerdo es la capital del Estado de México.
+Su historia reúne las raíces de los pueblos originarios,
+la época colonial y el desarrollo de una ciudad llena de identidad.cosmo.jpg
+</p>
+
+<div class="grid">
+
+<div class="card">
+<div class="icono">🏛️</div>
+<h3>Origen prehispánico</h3>
+<p>
+La región tiene una importante historia indígena,
+con presencia de pueblos matlatzincas y otomíes.
+El nombre Toluca se relaciona con el náhuatl
+y con la figura de Tolotzin.
+</p>
+</div>
+
+<div class="card">
+<div class="icono">⛪</div>
+<h3>Época colonial</h3>
+<p>
+Durante la época virreinal se desarrollaron
+construcciones religiosas, plazas y espacios
+que contribuyeron a formar el centro histórico.
+</p>
+</div>
+
+<div class="card">
+<div class="icono">🏙️</div>
+<h3>Toluca moderna</h3>
+<p>
+Actualmente es un importante centro político,
+económico, educativo y cultural del Estado de México.
+</p>
+</div>
+
+</div>
+</section>
+
+<!-- TRADICIONES -->
+
+<section class="seccion" id="tradiciones">
+
+<h2 class="titulo">🎭 Tradiciones y Costumbres</h2>
+
+<p class="descripcion">
+Descubre las expresiones culturales que mantienen
+viva la identidad de Toluca.
+</p>
+
+<div class="grid">
+
+<div class="card">
+<div class="icono">💀</div>
+<h3>Feria y Alfeñique</h3>
+<p>
+Una de las celebraciones más representativas.
+Destaca por sus dulces de azúcar, calaveritas,
+figuras tradicionales y actividades relacionadas
+con el Día de Muertos.
+</p>
+</div>
+
+<div class="card">
+<div class="icono">🕯️</div>
+<h3>Día de Muertos</h3>
+<p>
+Las familias recuerdan a sus seres queridos
+mediante altares, flores de cempasúchil,
+veladoras, fotografías y ofrendas.
+</p>
+</div>
+
+<div class="card">
+<div class="icono">🎺</div>
+<h3>Fiestas patronales</h3>
+<p>
+En distintas comunidades se realizan celebraciones
+con música, danzas, actividades religiosas,
+ferias y reuniones familiares.
+</p>
+</div>
+
+<div class="card">
+<div class="icono">🧵</div>
+<h3>Artesanías</h3>
+<p>
+La región conserva tradiciones artesanales,
+como los trabajos textiles, bordados,
+figuras decorativas y dulces tradicionales.
+</p>
+</div>
+
+<div class="card">
+<div class="icono">🎶</div>
+<h3>Música y danza</h3>
+<p>
+Las fiestas populares incluyen música regional,
+bailes tradicionales y expresiones artísticas
+que representan la identidad de las comunidades.
+</p>
+</div>
+
+<div class="card">
+<div class="icono">🌼</div>
+<h3>Ofrendas tradicionales</h3>
+<p>
+Los altares reúnen elementos simbólicos como
+agua, sal, flores, alimentos, fotografías
+y papel picado.
+</p>
+</div>
+
+</div>
+</section>
+
+<!-- GASTRONOMIA -->
+
+<section class="seccion" id="gastronomia">
+
+<h2 class="titulo">🌮 Gastronomía Toluqueña</h2>
+
+<p class="descripcion">
+La comida es una parte fundamental de la identidad
+del Valle de Toluca.
+</p>
+
+<div class="grid">
+
+<div class="card">
+<div class="icono"></div><img class="foto" src="chorizo.jpg">
+<h3>Chorizo verde y rojo</h3>
+<p>
+Uno de los productos gastronómicos más conocidos
+de Toluca. Se distingue por sus diferentes
+condimentos, colores y sabores.
+</p>
+</div>
+
+<div class="card">
+<div class="icono"></div><img class="foto" src="dulces tradicionales.jpg">
+<h3>Dulces de Alfeñique</h3>
+<p>
+Figuras elaboradas tradicionalmente con azúcar,
+especialmente populares durante la temporada
+del Día de Muertos.
+</p>
+</div>
+
+<div class="card">
+<div class="icono"></div><img class="foto" src="Quelites.jpg" alt="Quelites ">
+<h3>Quelites y productos del campo</h3>
+<p>
+Los ingredientes regionales forman parte
+de la cocina tradicional de las comunidades
+del Valle de Toluca.
+</p>
+</div>
+<div class="card">
+<div class="icono"></div>
+<img class="foto" src="tamales.jpg" alt="Tamales y atoles">
+<h3>Tamales y atoles</h3>
+<p>
+Alimentos tradicionales presentes en reuniones,
+celebraciones familiares y festividades populares.
+</p>
+</div>
+</div>
+</section>
+
+<!-- LUGARES -->
+
+<section class="seccion" id="lugares">
+
+<h2 class="titulo">📍 Lugares emblemáticos</h2>
+
+<p class="descripcion">
+Conoce algunos de los sitios más representativos
+del patrimonio cultural y natural de Toluca.
+</p>
+
+<div class="grid">
+
+<div class="card">
+<img class="foto"
+src="cosmo.jpg"+
+alt="Arquitectura y vitrales">
+<h3>Cosmovitral</h3>
+<p>
+Jardín Botánico reconocido por sus grandes vitrales
+y su impresionante arquitectura.
+</p>
+</div>
+<div class="card">
+<img class="foto"
+src="nevado-de-toluca.jpg"
+alt="Paisaje natural">
+<h3>Nevado de Toluca</h3>
+<p>
+Área natural protegida conocida por sus paisajes
+montañosos y sus lagunas de origen volcánico.
+</p>
+</div>
+
+<div class="card">
+<img class="foto"
+src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=700"
+alt="Arquitectura histórica">
+<h3>Centro Histórico</h3>
+<p>
+Espacio donde se encuentran edificios históricos,
+plazas, calles tradicionales y monumentos.
+</p>
+</div>
+
+<div class="card">
+<img class="foto"
+src="https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?w=700"
+alt="Arte y cultura">
+<h3>Museos y cultura</h3>
+<p>
+Los museos de la ciudad permiten conocer
+el patrimonio artístico e histórico regional.
+</p>
+</div>
+
+</div>
+</section>
+
+<!-- PROGRAMA -->
+
+<section class="seccion" id="programa">
+
+<h2 class="titulo">🕙 Programa del evento</h2>
+
+<p class="descripcion">
+Tres horas de actividades para conocer y disfrutar
+la cultura de Toluca.
+</p>
+
+<table>
+<thead>
+<tr>
+<th>Horario</th>
+<th>Actividad</th>
+<th>Descripción</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td>10:00 - 10:30</td>
+<td>Registro</td>
+<td>Bienvenida y entrega de material.</td>
+</tr>
+<tr>
+<td>10:30 - 11:00</td>
+<td>Historia de Toluca</td>
+<td>Origen y desarrollo de la ciudad.</td>
+</tr>
+<tr>
+<td>11:00 - 11:30</td>
+<td>Tradiciones</td>
+<td>Alfeñique y Día de Muertos.</td>
+</tr>
+<tr>
+<td>11:30 - 12:00</td>
+<td>Gastronomía</td>
+<td>Productos y platillos regionales.</td>
+</tr>
+<tr>
+<td>12:00 - 12:30</td>
+<td>Exposición cultural</td>
+<td>Fotografías y patrimonio local.</td>
+</tr>
+<tr>
+<td>12:30 - 12:50</td>
+<td>Trivia cultural</td>
+<td>Preguntas y participación.</td>
+</tr>
+<tr>
+<td>12:50 - 13:00</td>
+<td>Cierre</td>
+<td>Conclusiones y constancias.</td>
+</tr>
+</tbody>
+</table>
+
+</section>
+
+<!-- UBICACION -->
+
+<section class="seccion" id="ubicacion">
+
+<h2 class="titulo">📍 Ubicación del evento</h2>
+
+<div class="card">
+<h3>Casa de Cultura de Toluca</h3>
+<p>Av. Miguel Hidalgo 1204, Vértice, 50070 Toluca de Lerdo, Méx.</p>
+
+<iframe
+src="https://maps.google.com/maps?q=Casa%20de%20Cultura%20Toluca&t=&z=14&ie=UTF8&iwloc=&output=embed"
+width="100%"
+height="300"
+style="border:0;border-radius:10px"
+loading="lazy"
+allowfullscreen>
+</iframe>
+
+<a class="btn"
+href="https://www.google.com/maps/search/?api=1&query=Casa+de+Cultura+Toluca"
+target="_blank">
+Abrir Google Maps
+</a>
+</div>
+
+</section>
+
+<!-- REGISTRO -->
+
+<section class="seccion" id="registro">
+
+<h2 class="titulo">📝 Registro al evento</h2>
+
+<p class="descripcion">
+La inscripción es gratuita.
+Completa el formulario para registrar tu participación.
+</p>
+
+<div class="card formulario">
+
+<h3>Datos del participante</h3>
+
+<form id="formRegistro" action="registro.php" method="POST">
+
+    <label for="nombre">Nombre completo *</label>
+    <input
+        type="text"
+        id="nombre"
+        name="nombre"
+        placeholder="Escribe tu nombre"
+        required
+        maxlength="80"
+    >
+
+    <label for="correo">Correo electrónico *</label>
+    <input
+        type="email"
+        id="correo"
+        name="correo"
+        placeholder="ejemplo@gmail.com"
+        required
+        maxlength="150"
+    >
+
+    <label for="telefono">Teléfono (opcional)</label>
+    <input
+        type="tel"
+        id="telefono"
+        name="telefono"
+        placeholder="10 dígitos"
+        pattern="[0-9]{10}"
+        maxlength="10"
+    >
+
+    <label for="personas">Personas que asistirán</label>
+    <select id="personas" name="personas" required>
+        <option value="1">1 persona</option>
+        <option value="2">2 personas</option>
+        <option value="3">3 personas</option>
+        <option value="4">4 personas</option>
+        <option value="5">5 personas</option>
+    </select>
+
+    <label for="interes">¿Qué tema te interesa más?</label>
+    <select id="interes" name="interes" required>
+        <option value="Historia de Toluca">Historia de Toluca</option>
+        <option value="Tradiciones">Tradiciones</option>
+        <option value="Gastronomía">Gastronomía</option>
+        <option value="Artesanías">Artesanías</option>
+        <option value="Todos los temas">Todos los temas</option>
+    </select>
+
+    <label for="comentarios">Comentarios</label>
+    <textarea
+        id="comentarios"
+        name="comentarios"
+        rows="4"
+        placeholder="Escribe alguna duda o comentario"
+    ></textarea>
+
+    <button class="btn" type="submit">
+        Confirmar inscripción
+    </button>
+
+</form>
+
+
+</div>
+
+<div class="card formulario">
+<h3>📊 Participantes registrados en este navegador</h3>
+<h2 id="totalRegistros">0</h2>
+<p>Personas inscritas en este dispositivo.</p>
+<button class="btn btn-oro" onclick="descargarCSV()">
+Descargar lista CSV
+</button>
+</div>
+
+</section>
+
+<!-- FAQ -->
+
+<section class="seccion" id="faq">
+
+<h2 class="titulo">❓ Preguntas frecuentes</h2>
+
+<details>
+<summary>¿El evento tiene costo?</summary>
+<p>No, la inscripción es completamente gratuita.</p>
+</details>
+
+<details>
+<summary>¿Puedo asistir con mi familia?</summary>
+<p>Sí, puedes registrar hasta cinco personas por formulario.</p>
+</details>
+
+<details>
+<summary>¿Necesito conocimientos de historia?</summary>
+<p>No. El taller está pensado para todo público.</p>
+</details>
+
+<details>
+<summary>¿Se entrega constancia?</summary>
+<p>El programa contempla la entrega de constancias digitales.</p>
+</details>
+
+<details>
+<summary>¿Puedo cancelar mi registro?</summary>
+<p>Sí. Puedes solicitar la cancelación al organizador del evento.</p>
+</details>
+
+</section>
+
+<!-- TRIVIA -->
+
+<section class="seccion" id="quiz">
+
+<h2 class="titulo">🧠 Pon a prueba tus conocimientos</h2>
+
+<p class="descripcion">
+Contesta las preguntas y descubre cuánto sabes
+sobre la cultura de Toluca.
+</p>
+
+<div class="card formulario">
+
+<div id="pregunta"></div>
+
+<div class="progreso">
+<div id="barra"></div>
+</div>
+
+<p id="avance">Pregunta 1 de 5</p>
+
+<div id="opciones"></div>
+
+<p id="resultadoQuiz"></p>
+
+<button class="btn" id="siguiente" onclick="siguientePregunta()">
+Siguiente pregunta
+</button>
+
+<button class="btn btn-oro oculto" id="reiniciar" onclick="iniciarQuiz()">
+Volver a jugar
+</button>
+
+</div>
+</section>
+
+<!-- COMPARTIR -->
+
+<section class="seccion">
+<div class="card" style="text-align:center">
+<h2 class="titulo">📢 ¡Comparte la cultura!</h2>
+<p>
+Invita a tus familiares y amigos a conocer
+la historia y tradiciones de Toluca.
+</p>
+
+<button class="btn" onclick="compartir()">
+Compartir evento
+</button>
+
+<button class="btn btn-negro" onclick="window.print()">
+Imprimir programa
+</button>
+</div>
+</section>
+
+</main>
+
+<footer>
+<h2>DESCUBRE TOLUCA</h2>
+<p>
+Historia, cultura y tradiciones que nos identifican.
+</p>
+<p>Evento cultural | Toluca, Estado de México | 2026</p>
+<p>Proyecto escolar · Construye Aplicaciones Web · 5 Pav · Vespertino</p>
+<p>Oscar Alan Garcia Soto · Mtra. Concepción de la Luz Mendoza Mendoza</p>
+</footer>
+
+<button id="arriba" onclick="window.scrollTo(0,0)">↑</button>
+
+<script>
+
+
+// ==================================
+// PANTALLA DE BLOQUEO Y RELOJ
+// ==================================
+function actualizarRelojBloqueo(){
+ const ahora=new Date();
+ const reloj=document.getElementById("relojBloqueo");
+ const fecha=document.getElementById("fechaBloqueo");
+ if(reloj) reloj.textContent=ahora.toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"});
+ if(fecha) fecha.textContent=ahora.toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+}
+actualizarRelojBloqueo();
+setInterval(actualizarRelojBloqueo,1000);
+
+document.getElementById("desbloquear").addEventListener("click",()=>{
+ const pantalla=document.getElementById("pantallaBloqueo");
+ pantalla.style.opacity="0";
+ pantalla.style.transition="opacity .45s ease";
+ document.body.classList.remove("bloqueado");
+ setTimeout(()=>pantalla.remove(),500);
+});
+
+// ==================================
+// CUENTA REGRESIVA
+// ==================================
+
+function actualizarContador(){
+
+ const fecha = new Date(2026,11,6,10,0,0);
+ const ahora = new Date();
+
+ let diferencia = fecha - ahora;
+
+ if(diferencia <= 0){
+  ["dias","horas","minutos","segundos"].forEach(id=>{
+   document.getElementById(id).textContent="00";
+  });
+  return;
+ }
+
+ let dias=Math.floor(diferencia/(1000*60*60*24));
+ let horas=Math.floor(diferencia/(1000*60*60)%24);
+ let minutos=Math.floor(diferencia/(1000*60)%60);
+ let segundos=Math.floor(diferencia/1000%60);
+
+ document.getElementById("dias").textContent=dias;
+ document.getElementById("horas").textContent=horas;
+ document.getElementById("minutos").textContent=minutos;
+ document.getElementById("segundos").textContent=segundos;
+}
+
+actualizarContador();
+setInterval(actualizarContador,1000);
+
+
+// ==================================
+// MODO OSCURO
+// ==================================
+
+const botonTema=document.createElement("button");
+
+botonTema.className="btn";
+botonTema.textContent="🌙 Modo oscuro";
+botonTema.style.position="fixed";
+botonTema.style.bottom="80px";
+botonTema.style.right="15px";
+botonTema.style.zIndex="90";
+
+document.body.appendChild(botonTema);
+
+botonTema.addEventListener("click",()=>{
+ document.body.classList.toggle("oscuro");
+
+ botonTema.textContent=
+ document.body.classList.contains("oscuro")
+ ?"☀️ Modo claro":"🌙 Modo oscuro";
+});
+
+
+// ==================================
+// SISTEMA DE REGISTRO
+// ==================================
+
+const CLAVE="registrosToluca2026";
+
+function obtenerRegistros(){
+ try{
+  return JSON.parse(localStorage.getItem(CLAVE)) || [];
+ }catch(e){
+  return [];
+ }
+}
+
+function actualizarTotal(){
+ const registros=obtenerRegistros();
+
+ const total=registros.reduce(
+  (suma,r)=>suma+Number(r.personas),0
+ );
+
+ document.getElementById("totalRegistros").textContent=total;
+}
+
+document.getElementById("formRegistro")
+.addEventListener("submit",function(e){
+
+ e.preventDefault();
+
+ const nombre=document.getElementById("nombre").value.trim();
+ const correo=document.getElementById("correo").value.trim();
+ const telefono=document.getElementById("telefono").value;
+ const personas=document.getElementById("personas").value;
+ const interes=document.getElementById("interes").value;
+ const comentarios=document.getElementById("comentarios").value;
+
+ const mensaje=document.getElementById("mensaje");
+
+ if(!nombre || !correo){
+  mostrarMensaje("Completa los campos obligatorios.","error");
+  return;
+ }
+
+ let registros=obtenerRegistros();
+
+ const existe=registros.some(
+  r=>r.correo.toLowerCase()===correo.toLowerCase()
+ );
+
+ if(existe){
+  mostrarMensaje("Este correo ya tiene un registro en este navegador.","error");
+  return;
+ }
+
+ const registro={
+  folio:"TOL-"+Date.now(),
+  nombre,
+  correo,
+  telefono,
+  personas,
+  interes,
+  comentarios,
+  fecha:new Date().toLocaleString("es-MX")
+ };
+
+ registros.push(registro);
+
+ try{
+  localStorage.setItem(CLAVE,JSON.stringify(registros));
+ }catch(error){
+  mostrarMensaje("No fue posible guardar el registro.","error");
+  return;
+ }
+
+ actualizarTotal();
+
+ mensaje.className="mensaje exito";
+ mensaje.style.display="block";
+
+ mensaje.innerHTML=
+ "<h3>¡Inscripción registrada!</h3>"+
+ "<p>Gracias, "+escapar(nombre)+".</p>"+
+ "<p>Tu folio es: <b>"+registro.folio+"</b></p>"+
+ "<p>Participantes: "+personas+"</p>"+
+ "<p>Correo: "+escapar(correo)+"</p>"+
+ "<button class='btn' onclick='descargarComprobante()'>Descargar comprobante</button>";
+
+ this.reset();
+
+ window.registroActual=registro;
+
+});
+
+function mostrarMensaje(texto,tipo){
+ const mensaje=document.getElementById("mensaje");
+ mensaje.textContent=texto;
+ mensaje.className="mensaje "+tipo;
+ mensaje.style.display="block";
+}
+
+function escapar(texto){
+ const div=document.createElement("div");
+ div.textContent=texto;
+ return div.innerHTML;
+}
+
+function descargarComprobante(){
+
+ const r=window.registroActual;
+ if(!r)return;
+
+ const contenido=
+ "COMPROBANTE DE INSCRIPCION\n"+
+ "TALLER HISTORIA Y TRADICIONES DE TOLUCA\n\n"+
+ "Folio: "+r.folio+"\n"+
+ "Nombre: "+r.nombre+"\n"+
+ "Correo: "+r.correo+"\n"+
+ "Personas: "+r.personas+"\n"+
+ "Interes: "+r.interes+"\n"+
+ "Fecha de registro: "+r.fecha+"\n\n"+
+ "Evento: Domingo 6 de diciembre de 2026\n"+
+ "Horario: 10:00 AM - 1:00 PM\n";
+
+ descargarArchivo(contenido,"comprobante-toluca.txt","text/plain");
+}
+
+
+// ==================================
+// EXPORTAR REGISTROS
+// ==================================
+
+function descargarCSV(){
+
+ const registros=obtenerRegistros();
+
+ if(!registros.length){
+  alert("Todavía no hay registros.");
+  return;
+ }
+
+ const columnas=[
+  "Folio","Nombre","Correo","Telefono",
+  "Personas","Interes","Comentarios","Fecha"
+ ];
+
+ const filas=registros.map(r=>[
+  r.folio,r.nombre,r.correo,r.telefono,
+  r.personas,r.interes,r.comentarios,r.fecha
+ ]);
+
+ const csv=[
+  columnas,
+  ...filas
+ ].map(fila=>
+  fila.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")
+ ).join("\n");
+
+ descargarArchivo("\uFEFF"+csv,"registros-toluca.csv","text/csv;charset=utf-8");
+}
+
+function descargarArchivo(contenido,nombre,tipo){
+
+ const blob=new Blob([contenido],{type:tipo});
+ const url=URL.createObjectURL(blob);
+
+ const enlace=document.createElement("a");
+ enlace.href=url;
+ enlace.download=nombre;
+ enlace.click();
+
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+actualizarTotal();
+
+
+// ==================================
+// AGREGAR AL CALENDARIO
+// ==================================
+
+function agregarCalendario(){
+
+ const evento=
+ "BEGIN:VCALENDAR\r\n"+
+ "VERSION:2.0\r\n"+
+ "PRODID:-//Descubre Toluca//Evento Cultural//ES\r\n"+
+ "CALSCALE:GREGORIAN\r\n"+
+ "BEGIN:VEVENT\r\n"+
+ "UID:toluca-20261206@evento.local\r\n"+
+ "DTSTAMP:20261128T180000Z\r\n"+
+ "DTSTART;TZID=America/Mexico_City:20261206T100000\r\n"+
+ "DTEND;TZID=America/Mexico_City:20261206T130000\r\n"+
+ "SUMMARY:Taller Historia y Tradiciones de Toluca\r\n"+
+ "LOCATION:Casa de Cultura de Toluca, Toluca, Estado de Mexico\r\n"+
+ "DESCRIPTION:Taller gratuito de historia y cultura de Toluca.\r\n"+
+ "END:VEVENT\r\n"+
+ "END:VCALENDAR";
+
+ descargarArchivo(evento,"evento-toluca.ics","text/calendar");
+
+}
+
+
+// ==================================
+// COMPARTIR EVENTO
+// ==================================
+
+async function compartir(){
+
+ const datos={
+  title:"Descubre Toluca",
+  text:"Te invito al Taller de Historia y Tradiciones de Toluca. Domingo 6 de diciembre de 2026, de 10 AM a 1 PM. ¡Inscripción gratuita!",
+  url:location.href
+ };
+
+ if(navigator.share){
+  try{
+   await navigator.share(datos);
+  }catch(e){}
+ }else{
+  try{
+   await navigator.clipboard.writeText(datos.text+" "+datos.url);
+   alert("Invitación copiada.");
+  }catch(e){
+   alert(datos.text);
+  }
+ }
+}
+
+
+// ==================================
+// TRIVIA CULTURAL
+// ==================================
+
+const preguntas=[
+ {
+  pregunta:"¿Cuál es la capital del Estado de México?",
+  opciones:["Metepec","Toluca","Texcoco","Atlacomulco"],
+  correcta:1
+ },
+ {
+  pregunta:"¿Qué celebración destaca por sus dulces tradicionales?",
+  opciones:["Feria del Alfeñique","Carnaval de Veracruz","Guelaguetza","Feria de San Marcos"],
+  correcta:0
+ },
+ {
+  pregunta:"¿Cuál es uno de los productos gastronómicos famosos de Toluca?",
+  opciones:["Chorizo","Cochinita pibil","Cabrito","Pescado zarandeado"],
+  correcta:0
+ },
+ {
+  pregunta:"¿Qué lugar es famoso por sus vitrales?",
+  opciones:["Nevado de Toluca","Cosmovitral","Los Portales de Puebla","Teotihuacán"],
+  correcta:1
+ },
+ {
+  pregunta:"¿Qué flores son tradicionales en las ofrendas de Día de Muertos?",
+  opciones:["Rosas","Tulipanes","Cempasúchil","Girasoles"],
+  correcta:2
+ }
+];
+
+let preguntaActual=0;
+let puntuacion=0;
+let respondida=false;
+
+function iniciarQuiz(){
+ preguntaActual=0;
+ puntuacion=0;
+ respondida=false;
+
+ document.getElementById("reiniciar").classList.add("oculto");
+ document.getElementById("siguiente").classList.remove("oculto");
+
+ mostrarPregunta();
+}
+
+function mostrarPregunta(){
+
+ const p=preguntas[preguntaActual];
+
+ document.getElementById("pregunta").innerHTML=
+ "<h3>"+p.pregunta+"</h3>";
+
+ document.getElementById("avance").textContent=
+ "Pregunta "+(preguntaActual+1)+" de "+preguntas.length;
+
+ document.getElementById("barra").style.width=
+ (preguntaActual/preguntas.length*100)+"%";
+
+ const opciones=document.getElementById("opciones");
+ opciones.innerHTML="";
+
+ document.getElementById("resultadoQuiz").textContent="";
+ respondida=false;
+
+ p.opciones.forEach((opcion,i)=>{
+
+  const boton=document.createElement("button");
+  boton.className="btn btn-claro";
+  boton.style.display="block";
+  boton.style.width="100%";
+  boton.style.textAlign="left";
+  boton.textContent=opcion;
+
+  boton.onclick=()=>comprobarRespuesta(i,boton);
+
+  opciones.appendChild(boton);
+ });
+}
+
+function comprobarRespuesta(indice,boton){
+
+ if(respondida)return;
+
+ respondida=true;
+
+ const correcta=preguntas[preguntaActual].correcta;
+
+ if(indice===correcta){
+  puntuacion++;
+  boton.textContent="✓ "+boton.textContent;
+  document.getElementById("resultadoQuiz").textContent=
+  "¡Correcto! Excelente trabajo.";
+ }else{
+  document.getElementById("resultadoQuiz").textContent=
+  "Respuesta incorrecta. La respuesta correcta es: "+
+  preguntas[preguntaActual].opciones[correcta];
+ }
+
+ document.querySelectorAll("#opciones button").forEach(b=>{
+  b.disabled=true;
+ });
+}
+
+function siguientePregunta(){
+
+ if(!respondida){
+  alert("Primero selecciona una respuesta.");
+  return;
+ }
+
+ preguntaActual++;
+
+ if(preguntaActual<preguntas.length){
+  mostrarPregunta();
+ }else{
+
+  document.getElementById("pregunta").innerHTML=
+  "<h2>¡Trivia terminada!</h2>";
+
+  document.getElementById("opciones").innerHTML="";
+
+  document.getElementById("avance").textContent=
+  "Resultado final";
+
+  document.getElementById("barra").style.width="100%";
+
+  document.getElementById("resultadoQuiz").textContent=
+  "Obtuviste "+puntuacion+" de "+preguntas.length+
+  " respuestas correctas.";
+
+  document.getElementById("siguiente").classList.add("oculto");
+  document.getElementById("reiniciar").classList.remove("oculto");
+ }
+}
+
+iniciarQuiz();
+
+</script>
+
+</body>
+</html>
